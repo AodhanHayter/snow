@@ -28,5 +28,7 @@ in
     xdg.configFile."autolith/init.lisp".text = ''
       (setf (config :extra-skill-roots) '("${skills}/"))
     '';
+
+    xdg.configFile."autolith/mcp.sexp".text = mcp.asAutolithFormat { inherit pkgs; };
   };
 }
