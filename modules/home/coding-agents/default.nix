@@ -98,7 +98,6 @@ in
             src = inputs.cua;
             subdir = "libs/cua/skills";
             names = [
-              "cua-driver"
               "cua-sandboxes"
               "cua-spaces"
               "cua-volume"

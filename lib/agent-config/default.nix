@@ -142,7 +142,13 @@ in
         // listToAttrs (
           map (skillName: {
             name = skillName;
-            value = "${s.src}/${prefix}${skillName}";
+            value =
+              let
+                path = "${s.src}/${prefix}${skillName}";
+              in
+              lib.throwIfNot (builtins.pathExists path)
+                "skill '${skillName}' missing from source '${sourceName}' (${prefix})"
+                path;
           }) s.names
         )
       ) { } (attrNames sources);
