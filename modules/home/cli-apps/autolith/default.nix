@@ -25,6 +25,9 @@ in
 
     modernage.coding-agents.enable = true;
 
+    # Overrides autolith's 272k default (and per-model metadata) for every model.
+    home.sessionVariables.AUTOLITH_CONTEXT_WINDOW = "500000";
+
     xdg.configFile."autolith/init.lisp".text = ''
       (setf (config :extra-skill-roots) '("${skills}/"))
     '';
