@@ -108,6 +108,7 @@ in
       "npm:pi-elixir"
       "npm:pi-better"
       "npm:@laboon85/pi-arxiv"
+      "git:github.com/johnlindquist/pi-emphasis"
     ] "Extension sources pi installs itself into ~/.pi/agent/npm.";
 
     settings = mkOpt types.attrs { } "Extra settings merged into ~/.pi/agent/settings.json.";
