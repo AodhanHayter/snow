@@ -21,7 +21,7 @@ in
       # Ghostty doesn't package a darwin build because of how macos binary
       # distribution works; install the app manually there. package = null keeps
       # the config managed while skipping the (unavailable) nixpkgs build.
-      package = if pkgs.stdenv.isLinux then pkgs.ghostty else null;
+      package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.ghostty else null;
 
       settings = {
         theme = "nord";

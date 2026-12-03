@@ -11,12 +11,13 @@ with lib.modernage;
 with inputs;
 let
   user = config.modernage.user;
-  home-directory = if pkgs.stdenv.isDarwin then "/Users/${user.name}" else "/home/${user.name}";
+  home-directory =
+    if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user.name}" else "/home/${user.name}";
 
   cfg = config.modernage.tools.mcp-servers;
 
   claudDesktopConfigPath =
-    if pkgs.stdenv.isDarwin then
+    if pkgs.stdenv.hostPlatform.isDarwin then
       "${home-directory}/Library/Application Support/Claude/claude_desktop_config.json"
     else
       ".config/claude-desktop/config.json";

@@ -22,7 +22,8 @@ in
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
+    # jack.enable deprecated in 26.11; run JACK apps via `pw-jack <app>`
+    environment.systemPackages = [ pkgs.pipewire.jack ];
   };
 }

@@ -10,8 +10,8 @@ let
 
   cfg = config.modernage.user;
 
-  is-linux = pkgs.stdenv.isLinux;
-  is-darwin = pkgs.stdenv.isDarwin;
+  is-linux = pkgs.stdenv.hostPlatform.isLinux;
+  is-darwin = pkgs.stdenv.hostPlatform.isDarwin;
 in
 {
   options.modernage.user = {

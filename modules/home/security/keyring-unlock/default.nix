@@ -39,7 +39,7 @@ in
     enable = mkBoolOpt false "Unlock gnome-keyring login keyring at user session start using a sops-stored password.";
   };
 
-  config = mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isLinux) {
     sops.secrets."keyring/password" = { };
 
     systemd.user.services.gnome-keyring-unlock = {

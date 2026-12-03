@@ -13,7 +13,7 @@ let
   home-directory =
     if user.name == null then
       null
-    else if pkgs.stdenv.isDarwin then
+    else if pkgs.stdenv.hostPlatform.isDarwin then
       "/Users/${user.name}"
     else
       "/home/${user.name}";

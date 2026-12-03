@@ -20,7 +20,7 @@ in
     xdg.configFile."rex/init.lua".source = ./init.lua;
 
     # macOS app doesn't put its CLI on PATH; wrap the bundled binary.
-    home.packages = optional pkgs.stdenv.isDarwin (
+    home.packages = optional pkgs.stdenv.hostPlatform.isDarwin (
       pkgs.writeShellScriptBin "rex" ''
         exec "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" "$@"
       ''

@@ -64,7 +64,7 @@ in
           set -gx AWS_SECURITY_TOKEN (aws configure get default.aws_security_token)
         '';
       }
-      // optionalAttrs pkgs.stdenv.isLinux {
+      // optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         # Unlock gnome-keyring login keyring from a TTY (for SSH where gcr-prompter can't show).
         # Replaces any running daemon; reads password from stdin via `read -s`.
         # Verifies via D-Bus because `gnome-keyring-daemon --unlock` exits 0 even on wrong password.

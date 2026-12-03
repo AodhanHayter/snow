@@ -26,7 +26,7 @@ in
     programs.browserpass.enable = true;
 
     # macOS blocks writes to Chrome's policies dir, and Chrome on macOS ignores JSON policies anyway
-    home.file = mkIf pkgs.stdenv.isDarwin {
+    home.file = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       "Library/Application Support/Google/Chrome/NativeMessagingHosts/../policies/managed/com.github.browserpass.native.json".enable =
         false;
     };

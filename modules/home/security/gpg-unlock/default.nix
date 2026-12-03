@@ -46,7 +46,7 @@ in
     sops.secrets."gpg/passphrase" = { };
 
     # Darwin: no unit ordering; script exits 1 until sops-nix has decrypted, launchd retries.
-    launchd.agents.gpg-unlock = mkIf pkgs.stdenv.isDarwin {
+    launchd.agents.gpg-unlock = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       config = {
         ProgramArguments = [ "${unlockScript}" ];
@@ -55,9 +55,9 @@ in
       };
     };
 
-    programs.fish.loginShellInit = mkIf pkgs.stdenv.isDarwin "${loginScript}";
+    programs.fish.loginShellInit = mkIf pkgs.stdenv.hostPlatform.isDarwin "${loginScript}";
 
-    systemd.user.services.gpg-unlock = mkIf pkgs.stdenv.isLinux {
+    systemd.user.services.gpg-unlock = mkIf pkgs.stdenv.hostPlatform.isLinux {
       Unit = {
         Description = "Preset GPG passphrase into gpg-agent at session start";
         After = [
