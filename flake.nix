@@ -99,6 +99,12 @@
       url = "github:lambda-symbolics/autolith";
     };
 
+    # fix evaluator; built from master until a release has the follows-cycle fix
+    fix-src = {
+      url = "github:psyclyx/fix";
+      flake = false;
+    };
+
     # Claude Code plugins/skills sources
     claude-plugins-official = {
       url = "github:anthropics/claude-plugins-official";

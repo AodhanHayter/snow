@@ -464,6 +464,22 @@
         "type": "github"
       }
     },
+    "fix-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795967322,
+        "narHash": "sha256-9otHwiAUovytr2gZRgsRCtnUd6syNvpPCEFFZ8u1KLM=",
+        "owner": "psyclyx",
+        "repo": "fix",
+        "rev": "dd54841da428d5c59874c42e44b1e3574b4327fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "psyclyx",
+        "repo": "fix",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -1445,6 +1461,7 @@
         "developer-documentation-skill": "developer-documentation-skill",
         "devenv": "devenv",
         "disko": "disko",
+        "fix-src": "fix-src",
         "ghostty": "ghostty_2",
         "home-manager": "home-manager",
         "humanlayer-skills": "humanlayer-skills",
