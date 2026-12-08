@@ -16,5 +16,9 @@ in
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [ grok ];
+    # grok package ships no completions; generate them at build time.
+    xdg.configFile."fish/completions/grok.fish".source =
+      pkgs.runCommand "grok.fish" { }
+        "HOME=$TMPDIR ${pkgs.grok}/bin/grok completions fish > $out";
   };
 }

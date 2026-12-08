@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  installShellFiles,
   ...
 }:
 let
@@ -29,11 +30,17 @@ stdenvNoCC.mkDerivation rec {
     hash = platform.hash;
   };
 
+  nativeBuildInputs = [ installShellFiles ];
+
   sourceRoot = ".";
   unpackCmd = "tar xf $curSrc";
 
   installPhase = ''
     install -Dm755 dcg $out/bin/dcg
+    installShellCompletion --cmd dcg \
+      --bash <($out/bin/dcg completions bash) \
+      --zsh <($out/bin/dcg completions zsh) \
+      --fish <($out/bin/dcg completions fish)
   '';
 
   meta = {
