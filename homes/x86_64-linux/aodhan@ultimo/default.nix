@@ -39,6 +39,7 @@ with lib.modernage;
       claude-code = enabled;
       codex-cli = enabled;
       dcg = enabled;
+      fix = enabled;
       dog = enabled;
       entr = enabled;
       eza = enabled;
