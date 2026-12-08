@@ -39,7 +39,7 @@ with lib.modernage;
       ffmpeg = enabled;
       fzf = enabled;
       gh = enabled;
-      gogcli = enabled;
+      gwscli = enabled;
       grok = enabled;
       home-manager = enabled;
       hunk = enabled;
